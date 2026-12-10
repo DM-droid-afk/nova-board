@@ -1,0 +1,23 @@
+Nova Board v1.5.0 — Interfaz Apple y herramientas creativas
+
+Español
+- Interfaz rediseñada con lenguaje Apple/Liquid Glass: barra superior compacta, riel de herramientas vertical, inspector de capas flotante y barra contextual de propiedades en la parte inferior.
+- Nuevo tema Automático que sigue el modo claro/oscuro de Windows, además de la opción Reducir movimiento.
+- Nuevas herramientas: lazo de selección, relleno y cuentagotas.
+- Simetría de dibujo (vertical, horizontal o ambas) y ajuste a cuadrícula para figuras y movimiento.
+- Estabilización de trazo y sensibilidad a la presión configurables; los trazos nuevos respetan los valores predeterminados del pincel.
+- Capas mejoradas: opacidad, 16 modos de fusión, reordenar, renombrar, duplicar, combinar hacia abajo y vaciar.
+- Acciones de selección: duplicar, voltear horizontal/vertical, rotar 90°, traer al frente, enviar al fondo, rellenar y eliminar.
+- Ajustes ampliados: herramienta inicial, pincel predeterminado, pasos de deshacer, pistas del lienzo, límites de página, tema, movimiento reducido y actualizaciones automáticas.
+- Correcciones: el bloqueo/visibilidad/opacidad de las capas se conserva tras deshacer y rehacer; el texto inicial está localizado; pegar ya no apila todo en el mismo desplazamiento; borrar una capa genera una sola entrada de historial; el modo de paneo no se queda atascado al perder el foco de la ventana; la comprobación automática de actualizaciones ya no se repite cada 10 s; crear o eliminar una pizarra muestra errores en lugar de fallar en silencio.
+
+English
+- Redesigned interface with an Apple/Liquid Glass language: slim top bar, vertical tool rail, floating layers inspector and a bottom contextual properties bar.
+- New Automatic theme that follows the Windows light/dark mode, plus a Reduce motion option.
+- New tools: lasso selection, fill and eyedropper.
+- Drawing symmetry (vertical, horizontal or both) and snap-to-grid for shapes and movement.
+- Configurable stroke stabilization and pressure sensitivity; new strokes honor the default brush values.
+- Improved layers: opacity, 16 blend modes, reorder, rename, duplicate, merge down and clear.
+- Selection actions: duplicate, flip horizontal/vertical, rotate 90°, bring to front, send to back, fill and delete.
+- Expanded settings: starting tool, default brush, undo steps, canvas hints, page bounds, theme, reduced motion and automatic updates.
+- Fixes: layer lock/visibility/opacity survive undo and redo; initial text is localized; paste no longer stacks everything at the same offset; deleting a layer creates a single history entry; pan mode no longer sticks after the window loses focus; automatic update checks no longer repeat every 10 seconds; creating or deleting a board now surfaces errors instead of failing silently.

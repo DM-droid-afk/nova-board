@@ -1,0 +1,19 @@
+Nova Board v1.3.0 — Personalización de tema, texto y atajos
+
+Español
+- Nuevos temas: oscuro neutro (sin neón), claro y Default (neón) personalizable con colores Primario, Secundario, Acento y Fondo. Se cambia desde Ajustes y se aplica al instante en toda la app.
+- Botones: grosor del borde (0–3 px) y opacidad (40–100%) configurables en Ajustes, con vista previa en vivo.
+- Texto predeterminado: fuente (con las fuentes instaladas en el sistema), tamaño, negrita, cursiva y subrayado se aplican al texto nuevo.
+- Texto en el lienzo: subrayado, tachado, espaciado entre letras, interlineado y alineación (izquierda, centro, derecha), además de las opciones ya existentes.
+- Ajustes: lista completa de atajos de teclado, organizada y traducida (ES/EN).
+- El engranaje de Ajustes ahora también está disponible dentro de la pizarra.
+- Rotación de instaladores MSI en el repo (se conservan el actual y el anterior como backup).
+
+English
+- New themes: neutral dark (no neon), light, and customizable Default (neon) with Primary, Secondary, Accent and Background color pickers. Switch in Settings; applies instantly across the app.
+- Buttons: configurable border thickness (0–3 px) and opacity (40–100%) in Settings, with live preview.
+- Default text: font (uses system fonts), size, bold, italic and underline applied to new text.
+- Canvas text: underline, strikethrough, letter spacing, line height and alignment (left, center, right) in addition to the existing tools.
+- Settings: full keyboard shortcut list, grouped and translated (ES/EN).
+- The Settings gear is now also available inside the whiteboard.
+- MSI installer rotation in the repo (keeps current and previous as backup).

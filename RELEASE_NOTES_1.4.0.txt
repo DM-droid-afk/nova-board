@@ -1,0 +1,15 @@
+Nova Board v1.4.0 — Interfaz más líquida y comportamiento configurable
+
+Español
+- Nuevo: intervalo de autoguardado configurable en Ajustes > Comportamiento (cada 15 s / 30 s / 1 min / 2 min / desactivado) para la recuperación de la pizarra sin guardar. Antes era fijo en 30 s.
+- Nuevo: botón "Restablecer la interfaz" en Ajustes > Comportamiento — devuelve tema, colores del Default, grosor/opacidad de botones, texto predeterminado y autoguardado a los valores predeterminados en un clic.
+- Ajustes: sección Comportamiento añadida; el panel sigue desplazándose bien con las nuevas secciones.
+- Liquid Glass: anillo de foco visible (focus-visible) en los botones para navegación por teclado, con color armónico con el tema activo.
+- Aclaración: los fondos Limpio / Puntos / Cuadrícula por pizarra ya existían y siguen en crear/editar pizarra (BoardFormModal).
+
+English
+- New: configurable auto-save interval in Settings > Behavior (15 s / 30 s / 1 min / 2 min / off) for unsaved board recovery. Previously fixed at 30 s.
+- New: "Reset interface" button in Settings > Behavior — restores theme, Default theme colors, button border/opacity, default text and auto-save to defaults in one click.
+- Settings: new Behavior section; the panel keeps scrolling correctly with the extra sections.
+- Liquid Glass: visible focus ring (focus-visible) on buttons for keyboard navigation, harmonized with the active theme.
+- Clarification: per-board Clean / Dots / Grid canvas backgrounds already existed and remain in the board create/edit form (BoardFormModal).

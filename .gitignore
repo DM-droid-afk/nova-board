@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Claves de firma de actualizaciones (¡NUNCA subir al repo!)
+tauri-updater.key
+*.key
+
+# Entorno
+.env

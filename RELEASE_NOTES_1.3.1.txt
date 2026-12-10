@@ -1,0 +1,15 @@
+Nova Board v1.3.1 — Liquid Glass real y temas con mejor contraste
+
+Español
+- Botones de vidrio REALMENTE translúcidos: ahora los .glass-btn usan desenfoque de fondo (backdrop-filter) además de capas más transparentes; en el tema Claro son cristal esmerilado blanco translúcido, no blanco sólido. Hover suavizado en los tres temas.
+- Temas: nuevo guard de legibilidad para el tema Default personalizable — la app detecta si el color de fondo elegido es claro u oscuro y voltea automáticamente el esquema (texto/acentos) para que nunca haya texto claro sobre fondo claro ni al revés.
+- Tema Claro: todos los acentos hex claros del código (#E879F9, #C4B5FD, #A78BFA, #FFB86B, #FFB15A, variantes con opacidad) ahora tienen su versión oscura legible; el remapeo completo de textos blancos se aplica también al esquema automático del Default.
+- Splash y marco inicial: el index.html ya no fija colores oscuros fijos; arranca con el tema activo.
+- Arreglo de selectores CSS inválidos del remap del tema claro (esc escaping de puntos y variantes hover).
+
+English
+- Glass buttons are now ACTUALLY translucent: .glass-btn uses backdrop-filter blur/saturate plus lower-alpha layers; on the Light theme they are frosted translucent white, not solid white. Smoother hover across the three themes.
+- Themes: legibility guard for the customizable Default theme — the app detects whether the chosen background is light or dark and flips the UI scheme automatically so light text never sits on a light background (and vice versa).
+- Light theme: every light hex accent used in the code (#E879F9, #C4B5FD, #A78BFA, #FFB86B, #FFB15A, opacity variants) now has a readable dark counterpart; the full white-text remap also applies to the Default auto scheme.
+- Splash/initial frame: index.html no longer hardcodes dark colors; it boots with the active theme.
+- Fixed invalid CSS selectors in the light-theme remap (point escaping and hover variants).

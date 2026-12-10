@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Nova Board",
+  "version": "1.5.0",
+  "identifier": "com.novaboard.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "security": {
+      "csp": null,
+      "capabilities": []
+    },
+    "windows": [
+      {
+        "title": "Nova Board",
+        "decorations": false,
+        "transparent": true,
+        "shadow": true,
+        "resizable": true,
+        "fullscreen": false,
+        "maximizable": true,
+        "minimizable": true,
+        "closable": true,
+        "dragDropEnabled": false,
+        "width": 1300,
+        "height": 850,
+        "minWidth": 960,
+        "minHeight": 640,
+        "center": true,
+        "maximized": true,
+        "alwaysOnTop": false,
+        "skipTaskbar": false
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "resources": [],
+    "externalBin": [],
+    "copyright": "Copyright © 2026 Nova Board",
+    "category": "Graphics and Design",
+    "shortDescription": "Pizarra digital offline con efecto Liquid Glass para Windows 11",
+    "longDescription": "Aplicación de escritorio nativa para Windows 11. Pizarra vectorial con renderizado de alta resolución, auto-recuperación local y diseño Liquid Glass (estilo iOS)."
+  },
+  "plugins": {
+    "updater": {
+      "active": true,
+      "dialog": false,
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE4NjQ0OTVCM0NBQ0ZCQzQKUldURSs2dzhXMGxrR0YrQWxBL2FmSmRza2hkWjYyRXB6ZlB3RnRLbnJHZ1QybFVoVGZtVWorc2sK",
+      "endpoints": [
+        "https://github.com/DM-droid-afk/nova-board/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+Nova Board v1.2.0
+==================
+
+Novedades / What's new:
+
+ES:
+- Nuevo: importa pizarras .board y duplica cualquier pizarra con un clic
+- Nuevo: exporta una copia .board de cualquier pizarra desde el inicio
+- Nuevo: buscador de pizarras en el inicio (filtra por nombre)
+- Nuevo: eliminar capas (con confirmación; siempre se conserva al menos una)
+- Ajustes: muestra la versión instalada y la fecha de la nueva versión
+- Ajustes: muestra qué agrega la nueva versión (notas de la release) antes de instalarla
+- Ajustes: comprobación automática de actualizaciones cada 10 segundos
+- Arranque más rápido: el lienzo (fabric.js) se carga bajo demanda al abrir una pizarra
+
+EN:
+- New: import .board files and duplicate any board with one click
+- New: export a .board copy of any board from the dashboard
+- New: board search in the dashboard (filter by name)
+- New: delete layers (with confirmation; at least one layer is always kept)
+- Settings: shows the installed version and the new release's date
+- Settings: shows what the new version adds (release notes) before installing
+- Settings: automatic update check every 10 seconds
+- Faster startup: the canvas (fabric.js) is loaded on demand when opening a board
