@@ -56,7 +56,7 @@
     "updater": {
       "active": true,
       "dialog": false,
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE4NjQ0OTVCM0NBQ0ZCQzQKUldURSs2dzhXMGxrR0YrQWxBL2FmSmRza2hkWjYyRXB6ZlB3RnRLbnJHZ1QybFVoVGZtVWorc2sK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDkyN0QxNjM1Q0M0N0U5OEMKUldTTTZVZk1OUlo5a21udUdGQWVTK08zNXNML3puVWFiM21uMjhucjVHUDZqWDZGSkJaTlZYM1EK",
       "endpoints": [
         "https://github.com/DM-droid-afk/nova-board/releases/latest/download/latest.json"
       ]

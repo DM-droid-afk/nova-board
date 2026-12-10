@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Check,
   Download,
@@ -122,7 +122,8 @@ export function AdvancedSettingsModal({
 
   const [tab, setTab] = useState<TabId>('general');
 
-  useState(() => {
+  // Re-aplica tema y cristal en vivo al cambiar cualquier ajuste.
+  useEffect(() => {
     applyThemeToDocument(
       theme,
       neonColors,
@@ -134,7 +135,17 @@ export function AdvancedSettingsModal({
       accentColor,
       reduceMotion,
     );
-  });
+  }, [
+    theme,
+    neonColors,
+    buttonBorder,
+    buttonOpacity,
+    glassBlur,
+    glassSaturation,
+    glassTransparency,
+    accentColor,
+    reduceMotion,
+  ]);
 
   if (!isOpen) return null;
 

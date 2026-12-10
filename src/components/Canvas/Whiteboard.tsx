@@ -1665,7 +1665,7 @@ export function Whiteboard({ board, onBack, onBoardUpdated }: WhiteboardProps) {
   }, [tool, color, size, opacity, texture, stabilization, ready, layers, activeLayer]);
 
   // ---------------------------------------------------------------
-  // Presión del lápiz / Windows Ink
+  // Presión del lápiz / tableta gráfica (Wacom, Huion, etc.)
   // ---------------------------------------------------------------
   useEffect(() => {
     const canvas = fabricRef.current;
@@ -1673,18 +1673,41 @@ export function Whiteboard({ board, onBack, onBoardUpdated }: WhiteboardProps) {
       ?.upperCanvasEl;
     if (!canvas || !upper) return;
 
+    const pressureCurve = (value: number, curve: string): number => {
+      if (curve === 'ease-in') return value * value;
+      if (curve === 'ease-out') return 1 - Math.pow(1 - value, 2);
+      return value; // linear
+    };
+
     const onPointerMove = (event: PointerEvent) => {
+      // Solo activar con lápiz/tableta (pointerType 'pen') o con ratón si hay presión
+      if (event.pointerType === 'mouse' && event.pressure === 0) return;
       if (!canvas.isDrawingMode) return;
       const brush = canvas.freeDrawingBrush as fabric.PencilBrush | undefined;
       if (!brush) return;
       const config = toolRef.current;
       const base = config.tool === 'brush' ? config.size * 1.4 : config.size;
+      const curve = config.pressureCurve ?? 'linear';
+
       if (!config.pressure) {
         brush.width = base;
+        if (config.texture === 'pencil' || config.texture === 'watercolor') {
+          brush.opacity = config.opacity;
+        }
         return;
       }
-      const pressureValue = event.pressure > 0 ? event.pressure : 0.5;
-      brush.width = Math.max(0.5, base * (0.45 + pressureValue));
+
+      const rawPressure = event.pressure > 0 ? event.pressure : 0.5;
+      const p = pressureCurve(rawPressure, curve);
+      const pressureSize = Math.max(0.5, base * (0.45 + p));
+      brush.width = pressureSize;
+
+      // Aplicar presión también a la opacidad si está habilitado
+      if (config.pressureOpacity && config.opacity !== undefined) {
+        brush.opacity = Math.max(0.1, config.opacity * p);
+      } else if (config.texture === 'pencil' || config.texture === 'watercolor') {
+        brush.opacity = config.opacity;
+      }
     };
 
     upper.addEventListener('pointermove', onPointerMove);
