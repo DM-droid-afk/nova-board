@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "notes": "Rediseño completo: interfaz Liquid Glass (iOS 26), herramientas estilo Clip Studio Paint, creador de pinceles, sistema de capas con Alpha Lock, minimapa, notas adhesivas, puntero láser y configuración avanzada por pestañas.",
+  "pub_date": "2026-12-09T00:00:00Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "PEGAR_AQUÍ_EL_CONTENIDO_DEL_ARCHIVO_.exe.sig_GENERADO_CON_TU_CLAVE_PRIVADA",
+      "url": "https://github.com/DM-droid-afk/nova-board/releases/download/v2.0.0/Nova.Board_2.0.0_x64-setup.exe"
+    }
+  }
+}

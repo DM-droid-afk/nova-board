@@ -1,7 +1,7 @@
 {
   "name": "nova-board",
   "productName": "Nova Board",
-  "version": "1.5.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "Pizarra digital nativa para Windows 11 - Liquid Glass UI, motor vectorial, auto-recuperación offline",
