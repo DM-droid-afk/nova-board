@@ -36,6 +36,10 @@ export interface BrushDefaults {
   stabilization: number;
   /** Usa la presión del lápiz/Windows Ink para variar el grosor. */
   pressure: boolean;
+  /** Curva de respuesta de presión: lineal, ease-in, ease-out o custom. */
+  pressureCurve: 'linear' | 'ease-in' | 'ease-out' | 'custom';
+  /** Usa la presión para variar también la opacidad del trazo. */
+  pressureOpacity: boolean;
   /** Ajusta automáticamente las figuras a la cuadrícula de la pizarra. */
   snapToGrid: boolean;
 }
@@ -46,6 +50,8 @@ export const DEFAULT_BRUSH: BrushDefaults = {
   texture: 'smooth',
   stabilization: 35,
   pressure: true,
+  pressureCurve: 'linear',
+  pressureOpacity: false,
   snapToGrid: false,
 };
 
@@ -125,6 +131,7 @@ interface SettingsState {
   // Entrada setters
   setHandedness: (value: Handedness) => void;
   setPressureCurve: (value: 'linear' | 'ease-in' | 'ease-out' | 'custom') => void;
+  setPressureOpacity: (value: boolean) => void;
   setPalmRejection: (value: boolean) => void;
   setHardwareAcceleration: (value: boolean) => void;
 
@@ -204,7 +211,10 @@ export const useSettingsStore = create<SettingsState>()(
       setAccentColor: (accentColor) => set({ accentColor }),
 
       setHandedness: (handedness) => set({ handedness }),
-      setPressureCurve: (pressureCurve) => set({ pressureCurve }),
+      setPressureCurve: (pressureCurve) =>
+        set((state) => ({ brush: { ...state.brush, pressureCurve } })),
+      setPressureOpacity: (pressureOpacity) =>
+        set((state) => ({ brush: { ...state.brush, pressureOpacity } })),
       setPalmRejection: (palmRejection) => set({ palmRejection }),
       setHardwareAcceleration: (hardwareAcceleration) => set({ hardwareAcceleration }),
 

@@ -52,6 +52,8 @@ interface ToolConfig {
   symmetry: SymmetryMode;
   snapToGrid: boolean;
   pressure: boolean;
+  pressureCurve: 'linear' | 'ease-in' | 'ease-out' | 'custom';
+  pressureOpacity: boolean;
   stabilization: number;
   shapeFill: boolean;
 }
@@ -569,6 +571,8 @@ export function Whiteboard({ board, onBack, onBoardUpdated }: WhiteboardProps) {
   const symmetry = useSettingsStore((state) => state.symmetry);
   const setSymmetry = useSettingsStore((state) => state.setSymmetry);
   const snapToGrid = useSettingsStore((state) => state.brush.snapToGrid);
+  const pressureCurve = useSettingsStore((state) => state.brush.pressureCurve);
+  const pressureOpacity = useSettingsStore((state) => state.brush.pressureOpacity);
   const setBrushDefault = useSettingsStore((state) => state.setBrushDefault);
   const pushRecentColor = useSettingsStore((state) => state.pushRecentColor);
   const recentColors = useSettingsStore((state) => state.recentColors);
@@ -654,6 +658,8 @@ export function Whiteboard({ board, onBack, onBoardUpdated }: WhiteboardProps) {
     symmetry,
     snapToGrid,
     pressure,
+    pressureCurve,
+    pressureOpacity,
     stabilization,
     shapeFill,
   });
@@ -922,6 +928,8 @@ export function Whiteboard({ board, onBack, onBoardUpdated }: WhiteboardProps) {
     symmetry,
     snapToGrid,
     pressure,
+    pressureCurve,
+    pressureOpacity,
     stabilization,
     shapeFill,
   };
@@ -1691,9 +1699,6 @@ export function Whiteboard({ board, onBack, onBoardUpdated }: WhiteboardProps) {
 
       if (!config.pressure) {
         brush.width = base;
-        if (config.texture === 'pencil' || config.texture === 'watercolor') {
-          brush.opacity = config.opacity;
-        }
         return;
       }
 
@@ -1703,10 +1708,10 @@ export function Whiteboard({ board, onBack, onBoardUpdated }: WhiteboardProps) {
       brush.width = pressureSize;
 
       // Aplicar presión también a la opacidad si está habilitado
-      if (config.pressureOpacity && config.opacity !== undefined) {
-        brush.opacity = Math.max(0.1, config.opacity * p);
-      } else if (config.texture === 'pencil' || config.texture === 'watercolor') {
-        brush.opacity = config.opacity;
+      if (config.pressureOpacity) {
+        const baseAlpha = config.texture === 'marker' ? config.opacity * 0.72 : config.opacity;
+        const nextAlpha = Math.max(0.1, Math.min(1, baseAlpha * p));
+        brush.color = hexToRgba(config.color, nextAlpha);
       }
     };
 

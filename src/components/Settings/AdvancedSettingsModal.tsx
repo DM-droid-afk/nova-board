@@ -1,9 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { check, type Update } from '@tauri-apps/plugin-updater';
+import { relaunch } from '@tauri-apps/plugin-process';
 import {
   Check,
+  CheckCircle2,
   Download,
   Globe,
   Info,
+  Loader2,
   Monitor,
   Moon,
   Package,
@@ -146,6 +150,89 @@ export function AdvancedSettingsModal({
     accentColor,
     reduceMotion,
   ]);
+
+  // ---------------------------------------------------------------
+  // Estado de actualizaciones
+  // ---------------------------------------------------------------
+  type UpdateStatus =
+    | 'idle'
+    | 'checking'
+    | 'up-to-date'
+    | 'available'
+    | 'downloading'
+    | 'installed'
+    | 'error';
+
+  const [updateStatus, setUpdateStatus] = useState<UpdateStatus>('idle');
+  const [updateInfo, setUpdateInfo] = useState<Update | null>(null);
+  const [updateError, setUpdateError] = useState('');
+  const [lastChecked, setLastChecked] = useState<Date | null>(null);
+  const checkingRef = useRef(false);
+
+  const busy = updateStatus === 'checking' || updateStatus === 'downloading';
+
+  const runCheck = useCallback(
+    async (options: { manual: boolean }) => {
+      if (checkingRef.current) return;
+      if (!options.manual && updateInfo) return;
+      checkingRef.current = true;
+      setUpdateStatus('checking');
+      if (options.manual) setUpdateError('');
+      try {
+        const found = await check();
+        setLastChecked(new Date());
+        setUpdateInfo(found ?? null);
+        if (found) {
+          setUpdateStatus('available');
+        } else {
+          setUpdateStatus('up-to-date');
+        }
+      } catch (cause) {
+        setLastChecked(new Date());
+        console.error('Update check failed:', cause);
+        if (options.manual) {
+          setUpdateStatus('error');
+          setUpdateError(cause instanceof Error ? cause.message : String(cause));
+        } else {
+          setUpdateStatus('idle');
+        }
+      } finally {
+        checkingRef.current = false;
+      }
+    },
+    [updateInfo],
+  );
+
+  // Comprobación automática al abrir el modal (una vez, sin sondeo).
+  useEffect(() => {
+    if (autoCheckUpdates) void runCheck({ manual: false });
+  }, [autoCheckUpdates, runCheck]);
+
+  const handleInstallUpdate = async () => {
+    if (!updateInfo) return;
+    setUpdateStatus('downloading');
+    setUpdateError('');
+    try {
+      await updateInfo.downloadAndInstall();
+      setUpdateStatus('installed');
+      window.setTimeout(() => {
+        void relaunch().catch(() => undefined);
+      }, 1500);
+    } catch (cause) {
+      console.error('Update install failed:', cause);
+      setUpdateStatus('error');
+      setUpdateError(cause instanceof Error ? cause.message : String(cause));
+    }
+  };
+
+  const releaseNotes = updateInfo?.body?.trim() ?? '';
+  const releaseDate = updateInfo?.date
+    ? new Date(updateInfo.date).toLocaleDateString(language, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })
+    : null;
 
   if (!isOpen) return null;
 
@@ -597,17 +684,110 @@ export function AdvancedSettingsModal({
                         </div>
                         <Toggle checked={autoCheckUpdates} onChange={setAutoCheckUpdates} label={t('autoCheckUpdates')} />
                       </div>
+                      <div className="settings-row">
+                        <span className="flex items-center gap-1.5 text-[12px] text-[var(--nova-text-soft)]">
+                          <Package size={12} className="text-[#A78BFA]" />
+                          {t('currentVersion')}
+                        </span>
+                        <span className="rounded-md border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#C4B5FD]">
+                          v2.0.0
+                        </span>
+                      </div>
                     </div>
                     <button
                       type="button"
-                      onClick={() => setTab('updates')}
-                      className="glass-btn flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm text-[var(--nova-text-soft)] transition hover:text-[var(--nova-text)]"
+                      onClick={() => void runCheck({ manual: true })}
+                      disabled={busy}
+                      className="glass-btn flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm text-[var(--nova-text-soft)] transition hover:text-[var(--nova-text)] disabled:cursor-wait disabled:opacity-60"
                     >
-                      <RefreshCw size={14} /> {t('checkNow')}
+                      {updateStatus === 'checking' ? (
+                        <>
+                          <Loader2 size={14} className="animate-spin" /> {t('checking')}
+                        </>
+                      ) : updateStatus === 'installed' ? (
+                        <>
+                          <CheckCircle2 size={14} /> {t('installed')}
+                        </>
+                      ) : (
+                        <>
+                          <RefreshCw size={14} /> {t('checkNow')}
+                        </>
+                      )}
                     </button>
                   </section>
                 </div>
               )}
+
+              {updateInfo && updateStatus === 'available' ? (
+                <div className="space-y-4">
+                  <div className="overflow-hidden rounded-xl border border-[#BF5AF2]/30 bg-gradient-to-br from-[#8B5CF6]/15 via-[#BF5AF2]/10 to-[#FF8A00]/10">
+                    <div className="flex items-center gap-2 border-b border-white/[0.07] px-4 py-2.5">
+                      <Sparkles size={13} className="text-[#E879F9]" />
+                      <p className="text-xs font-semibold text-white/90">{t('updateAvailable')}</p>
+                      <span className="ml-auto rounded-md border border-[#FF8A00]/40 bg-[#FF8A00]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#FFB86B]">
+                        v{updateInfo.version}
+                      </span>
+                    </div>
+                    <div className="max-h-40 overflow-y-auto px-4 py-2.5">
+                      <p className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
+                        <Info size={10} /> {t('whatIsNew')}
+                        {releaseDate ? (
+                          <span className="ml-auto normal-case tracking-normal text-white/30">
+                            {t('releaseDate')}: {releaseDate}
+                          </span>
+                        ) : null}
+                      </p>
+                      <p className="whitespace-pre-wrap text-[11px] leading-relaxed text-white/65">
+                        {releaseNotes || t('noReleaseNotes')}
+                      </p>
+                    </div>
+                    <div className="border-t border-white/[0.07] px-4 py-2.5">
+                      <button
+                        type="button"
+                        onClick={() => void handleInstallUpdate()}
+                        disabled={
+                          (updateStatus as unknown as string) === 'downloading' ||
+                          (updateStatus as unknown as string) === 'installed'
+                        }
+                        className="glass-btn flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white transition disabled:cursor-wait disabled:opacity-70"
+                      >
+                        {(updateStatus as unknown as string) === 'downloading' ? (
+                          <>
+                            <Loader2 size={14} className="animate-spin" /> {t('downloading')}
+                          </>
+                        ) : (updateStatus as unknown as string) === 'installed' ? (
+                          <>
+                            <CheckCircle2 size={14} /> {t('installed')}
+                          </>
+                        ) : (
+                          <>
+                            <Download size={14} /> {t('installUpdate')} v{updateInfo.version}
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+
+              {lastChecked ? (
+                <p className="text-center text-[10px] text-[var(--nova-text-faint)]">
+                  {t('lastChecked')}: {lastChecked.toLocaleTimeString(language)}
+                </p>
+              ) : null}
+              {updateStatus === 'up-to-date' ? (
+                <p className="flex items-center justify-center gap-1.5 text-[11px] text-emerald-300/90">
+                  <CheckCircle2 size={12} /> {t('upToDate')}
+                </p>
+              ) : null}
+              {updateStatus === 'error' ? (
+                <div className="rounded-lg border border-amber-300/20 bg-amber-300/5 px-3 py-2">
+                  <p className="text-[11px] font-semibold text-amber-200/90">{t('updateErrorTitle')}</p>
+                  {updateError ? (
+                    <p className="mt-0.5 break-words text-[10px] text-amber-100/50">{updateError}</p>
+                  ) : null}
+                </div>
+              ) : null}
 
               {tab === 'about' && (
                 <div className="space-y-6">
